@@ -1,0 +1,26 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_ROOM_22AD305 alias Room
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Bookings { create; with draft; }
+}
+
+define behavior for ZC_BOOK_22AD305 alias Booking
+{
+  use update;
+  use delete;
+
+  use association _Room { with draft; }
+}

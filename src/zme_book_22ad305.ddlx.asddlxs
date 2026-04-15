@@ -1,0 +1,49 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { 
+    typeName: 'Booking', 
+    typeNamePlural: 'Bookings', 
+    title: { type: #STANDARD, label: 'Booking ID', value: 'BookingId' },
+    description: { type: #STANDARD, label: 'Guest Name', value: 'GuestName' }
+  }
+}
+annotate view ZC_BOOK_22AD305 with 
+{
+  @UI.facet: [ { 
+    id: 'Booking', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Booking Details', 
+    position: 10 
+  } ]
+
+  @UI: { 
+    lineItem: [ { position: 10, label: 'Booking ID' } ], 
+    identification: [ { position: 10, label: 'Booking ID' } ] 
+  }
+  BookingId;
+
+  // Hidden in the line item to save space, but visible inside the booking details
+  @UI: { 
+    identification: [ { position: 20, label: 'Room ID' } ] 
+  }
+  RoomId;
+
+  @UI: { 
+    lineItem: [ { position: 30, label: 'Guest Name' } ], 
+    identification: [ { position: 30, label: 'Guest Name' } ] 
+  }
+  GuestName;
+
+  @UI: { 
+    lineItem: [ { position: 40, label: 'Check-In Date' } ], 
+    identification: [ { position: 40, label: 'Check-In Date' } ] 
+  }
+  StartDate;
+
+  @UI: { 
+    lineItem: [ { position: 50, label: 'Check-Out Date' } ], 
+    identification: [ { position: 50, label: 'Check-Out Date' } ] 
+  }
+  EndDate;
+}

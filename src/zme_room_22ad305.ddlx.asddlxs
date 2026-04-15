@@ -1,0 +1,66 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { 
+    typeName: 'Room', 
+    typeNamePlural: 'Rooms', 
+    title: { type: #STANDARD, label: 'Room ID', value: 'RoomId' },
+    description: { type: #STANDARD, label: 'Room Type', value: 'RoomType' }
+  }
+}
+annotate view ZC_ROOM_22AD305 with 
+{
+  @UI.facet: [ 
+    // Facet for Room Details
+    { 
+      id: 'Room', 
+      purpose: #STANDARD, 
+      type: #IDENTIFICATION_REFERENCE, 
+      label: 'Room Details', 
+      position: 10 
+    },
+    // Facet to show the Bookings table inside the Room Object Page
+    { 
+      id: 'Bookings', 
+      purpose: #STANDARD, 
+      type: #LINEITEM_REFERENCE, 
+      label: 'Bookings', 
+      position: 20, 
+      targetElement: '_Bookings' 
+    } 
+  ]
+
+  @UI: { 
+    lineItem: [ { position: 10, label: 'Room ID' } ], 
+    identification: [ { position: 10, label: 'Room ID' } ] 
+  }
+  RoomId;
+
+  @UI: { 
+    lineItem: [ { position: 20, label: 'Room Type' } ], 
+    identification: [ { position: 20, label: 'Room Type' } ],
+    selectionField: [ { position: 10 } ] // Adds a filter bar for Room Type
+  }
+  RoomType;
+
+  @UI: { 
+    lineItem: [ { position: 30, label: 'Price' } ], 
+    identification: [ { position: 30, label: 'Price' } ] 
+  }
+  Price;
+
+  @UI: { 
+    identification: [ { position: 40, label: 'Currency' } ] 
+  }
+  Currency;
+
+  @UI: { 
+    lineItem: [ { position: 50, label: 'Status' } ], 
+    identification: [ { position: 50, label: 'Status' } ],
+    selectionField: [ { position: 20 } ] // Adds a filter bar for Status
+  }
+  Status;
+
+  // Hide technical fields from the UI to prevent semantic warnings
+  @UI.hidden: true
+  LastChangedAt;
+}

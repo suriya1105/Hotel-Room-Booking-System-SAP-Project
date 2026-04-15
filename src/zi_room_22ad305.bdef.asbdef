@@ -1,0 +1,52 @@
+unmanaged implementation in class zbp_i_room_22ad305 unique;
+strict ( 2 );
+with draft; // Enables Draft Handling
+
+define behavior for ZI_ROOM_22AD305 alias Room
+draft table ZROOM_D_22AD305 // USE CTRL+1 TO AUTO-GENERATE THIS TABLE
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  association _Bookings { create; with draft; }
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zroom_22ad305
+  {
+    RoomId = room_id;
+    RoomType = room_type;
+    Price = price;
+    Currency = currency;
+    Status = status;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_BOOK_22AD305 alias Booking
+draft table ZBOOK_D_22AD305 // USE CTRL+1 TO AUTO-GENERATE THIS TABLE
+lock dependent by _Room
+authorization dependent by _Room
+{
+  update;
+  delete;
+  association _Room { with draft; }
+    field ( readonly ) RoomId;
+
+
+  mapping for zbook_22ad305
+  {
+    BookingId = booking_id;
+    RoomId = room_id;
+    GuestName = guest_name;
+    StartDate = start_date;
+    EndDate = end_date;
+  }
+}
